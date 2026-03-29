@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Surprise ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* PASSWORD SCREEN */
+.lock-screen {
+  height: 100vh;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.lock-screen input {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  margin-top: 10px;
+}
+
+.lock-screen button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.error {
+  margin-top: 10px;
+}
+
+/* MAIN */
+#mainContent {
+  display: none;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.typing {
+  border-right: 3px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 4s steps(30), blink 0.7s infinite;
+  color: white;
+  font-size: 2.5rem;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* TEXT */
+.love-text {
+  text-align: center;
+  padding: 30px;
+  font-size: 20px;
+  color: #ff4d6d;
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* GALLERY */
+.gallery {
+  padding: 60px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: black;
+}
+
+.card video {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.card span {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  transition: 0.5s;
+  z-index: 10;
+}
+
+.popup.active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+}
+
+.overlay.active {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div class="lock-screen">
+  <h2>Enter Secret Password 🔐</h2>
+  <input type="password" id="password">
+  <button onclick="checkPassword()">Unlock ❤️</button>
+  <div class="error" id="error"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<section class="hero">
+  <h1 class="typing">Happy Birthday My Sweetamma ❤️</h1>
+  <button class="btn" onclick="startExperience()">Start Surprise 🎁</button>
+</section>
+
+<div class="love-text">
+  💖 You are my happiness, my smile, my everything 💖 <br>
+  🌸 Every moment with you hit something different🌸 <br>
+  💕 I’m so lucky to have you in my life 💕
+</div>
+
+<section class="gallery" id="gallery">
+  <h2>Our Memories 💕</h2>
+
+  <div class="grid">
+
+    <div class="card"><img src="images/photo1.jpg"><span>Our Smile 😊</span></div>
+    <div class="card"><img src="images/photo2.jpg"><span>Beautiful Day 🌸</span></div>
+
+    <div class="card">
+      <video class="vid" muted loop playsinline>
+        <source src="videos/video1.mp4" type="video/mp4">
+        <source src="videos/video1.webm" type="video/webm">
+      </video>
+      <span>Our Fun Time 🎥</span>
+    </div>
+
+    <div class="card"><img src="images/photo3.jpg"><span>Forever ❤️</span></div>
+
+  
+
+    <div class="card"><img src="images/photo4.jpg"><span>Special ✨</span></div>
+    <div class="card"><img src="images/photo5.jpg"><span>Happiness 😍</span></div>
+
+  </div>
+</section>
+
+</div>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+  <h2>💖 I LOVE YOU 💖</h2>
+  <p>Forever & Always ❤️</p>
+  <p>Ela start cheyanu....🤔🤔
+    sade chitti thalli firstly happyyy birthdayyyy my potti bangaram 😘😘 
+    entha baaganoo wait chesina nee birthdayy ochesindhi eroju naa kosam feel avvakunda mukhyam gaa edvakunda undali ani naa meedha ottu vesthuna 
+    iga matter ki osthe ela dhorkinav raa naak aasalu intha manchi pilla dhorkindhi naaku entha ardham seskuntavo prathidhi.....❤️❤️❤️❤️❤️❤️
+     nene urike nee meedha chirak padtha ninnu tidtha prema chupinchanu ayina nannu roju ki 100 ki inko 100 kalipi 200 percent tho premisthav i love you bujjamma 😭😘😘
+     INKA SEPALI ANUKUNA BUT EE SURPRISE DELIVERY TIME LATE AYITHE BAGOODHU 
+     and i promise ninnu ardham seskuntaa inka inka ekkuva prema suskunta lets celebrate our bday  till our last breath together.
+  </p>
+  <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+// PASSWORD
+function checkPassword() {
+  if (document.getElementById("password").value === "3018") {
+    document.querySelector(".lock-screen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  } else {
+    document.getElementById("error").innerText = "Wrong password 💔";
+  }
+}
+
+// START
+function startExperience() {
+  document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("music").play();
+  openPopup();
+}
+
+// POPUP
+function openPopup() {
+  popup.classList.add("active");
+  overlay.classList.add("active");
+}
+
+function closePopup() {
+  popup.classList.remove("active");
+  overlay.classList.remove("active");
+}
+
+// HEARTS
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = Math.random()*20+10+"px";
+  h.style.animationDuration = Math.random()*3+3+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},200);
+
+// VIDEO AUTOPLAY FIX
+document.querySelectorAll(".vid").forEach(video => {
+  video.addEventListener("mouseenter", () => video.play());
+  video.addEventListener("mouseleave", () => {
+    video.pause();
+    video.currentTime = 0;
+  });
+  video.play().catch(()=>{});
+});
+</script>
+
+</body>
+</html>
